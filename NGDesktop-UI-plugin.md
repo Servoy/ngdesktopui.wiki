@@ -33,7 +33,7 @@ The following issues has been discovered so far:
  - removeAllMenus - for MacOS is display a minimal menu having the app name as Menu name and Quit option as menuItem
  - on macOS - the first menuName is always the app name: first addMenu(menuName) will not display the "menuName" but the app name. The name behind (which you will work with), still remain "menuName"
  - on MacOS - the checkboxes and radio buttons in menus are not correctly rendered. This problem need further investigations
- - When clicking on a radio button - it will be selected, and the previous radio buttons (from the adiacent radio items) will be deselected. However, calling multiple times addRadioButton(menuName, menuitemName, true) will add multiple selected radio buttons (they will unselect automatically when one radio button is selected). It is your responsability to call addRadioButton() with "checked" parameter set to true - only once. The same issue is true also for insertRadioButton 
+ - When clicking on a radio button - it will be selected, and the previous radio buttons (from the adiacent radio items) will be deselected. However, calling multiple times addRadioButton(menuName, menuitemName, true) will add multiple selected radio buttons (they will unselect automatically when one radio button is selected). It is your responsability to call addRadioButton() with "selected" parameter set to true - only once. The same issue is true also for insertRadioButton 
 
 # API Documentation 
 
