@@ -24,9 +24,9 @@ The following code snippet is create a sample menu for NGDesktop:
 `plugins.ngdesktopui.addRadioButton("Menu_1", "Radio_2", true, callbackFunction);`
 
 The callbackFunction is receiving four parameters:
-menuName and menuitemName - string values - used to identify the selected menuitem from the selected menu
-menuType - string with following possible values: "normal", "checkbox", "radio"
-checked - boolean which is set to true or false for the checkbox items. For radio buttons this value is always true (a click on a radio button means that the radio button has been selected) and it is null | undefined for the rest of the items
+- menuName and menuitemName - string values - used to identify the selected menuitem from the selected menu
+- menuType - string with following possible values: "normal", "checkbox", "radio"
+- checked - boolean which is set to true or false for the checkbox items. For radio buttons this value is always true (a click on a radio button means that the radio button has been selected) and it is null | undefined for the rest of the items
 
 The following issues has been discovered so far:
  - setMenuBarVisibility has no effect on MacOS. You can't hide a MacOS menu
