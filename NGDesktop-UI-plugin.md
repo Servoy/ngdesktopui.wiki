@@ -7,9 +7,7 @@ First import the service using one of the release [binaries](https://github.com/
 # Example Usage
 
 The following code snippet is create a sample menu for NGDesktop:
-
-`
-plugins.ngdesktopui.removeAllMenus();
+`plugins.ngdesktopui.removeAllMenus();`
 plugins.ngdesktopui.addMenu("Menu_0");
 plugins.ngdesktopui.addMenu("Menu_1");
 plugins.ngdesktopui.addMenu("Menu_2");
@@ -22,7 +20,7 @@ plugins.ngdesktopui.addMenuItem("Menu_1", "Menuitem_3", callbackFunction);
 plugins.ngdesktopui.addCheckBox("Menu_1", "CheckBox_1", true, callbackFunction);
 plugins.ngdesktopui.addCheckBox("Menu_1", "CheckBox_2", false, callbackFunction);
 plugins.ngdesktopui.addRadioButton("Menu_1", "Radio_1", false, callbackFunction);
-plugins.ngdesktopui.addRadioButton("Menu_1", "Radio_2", true, callbackFunction);`
+plugins.ngdesktopui.addRadioButton("Menu_1", "Radio_2", true, callbackFunction);
 
 
 # API Documentation 
