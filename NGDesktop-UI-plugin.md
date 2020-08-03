@@ -23,17 +23,18 @@ The following code snippet is create a sample menu for NGDesktop:
 `plugins.ngdesktopui.addRadioButton("Menu_1", "Radio_1", false, callbackFunction);`
 `plugins.ngdesktopui.addRadioButton("Menu_1", "Radio_2", true, callbackFunction);`
 
-The callbackFunction is receiving four parameters:
+The callbackFunction is receiving the following parameters:
 - menuName and menuitemName - string values - used to identify the selected menuitem from the selected menu
 - menuType - string with following possible values: "normal", "checkbox", "radio"
-- checked - boolean which is set to true or false for the checkbox items. For radio buttons this value is always true (a click on a radio button means that the radio button has been selected) and it is null | undefined for the rest of the items
+- checked - boolean which is set to true or false for the checkbox items. This is send only through the checkbox callbacks
 
 The following issues has been discovered so far:
  - setMenuBarVisibility has no effect on MacOS. You can't hide a MacOS menu
  - removeAllMenus - for MacOS is display a minimal menu having the app name as Menu name and Quit option as menuItem
  - on macOS - the first menuName is always the app name: first addMenu(menuName) will not display the "menuName" but the app name. The name behind (which you will work with), still remain "menuName"
- - on MacOS - the checkboxes and radio buttons in menus are not correctly rendered. This problem need further investigations
+ - on MacOS - the checkboxes and radio buttons in menus are not correctly rendered. This seems to be a Chromium issue. Further investigation needed for this
  - When clicking on a radio button - it will be selected, and the previous radio buttons (from the adiacent radio items) will be deselected. However, calling multiple times addRadioButton(menuName, menuitemName, true) will add multiple selected radio buttons (they will unselect automatically when one radio button is selected). It is your responsability to call addRadioButton() with "selected" parameter set to true - only once. The same issue is true also for insertRadioButton 
+ - Submenu support isn't yet implemented 
 
 # API Documentation 
 
