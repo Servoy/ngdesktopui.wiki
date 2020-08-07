@@ -8,7 +8,7 @@ First import the service using one of the release [binaries](https://github.com/
 
 The following code snippet is create a sample menu for NGDesktop: 
 
-function createTestMenu(event) {
+`function createTestMenu(event) {
 	var isMac = application.getOSName().toUpperCase().indexOf('MAC')>=0;
 	var menu = plugins.ngdesktopui;
 	menu.removeAllMenus();
@@ -55,7 +55,7 @@ function addRecentFiles(menuIndex, submenuIndex) {
 	position = menu.addMenuItem(menuIndex,"Advertising.pdf",callback, position + 1, submenuIndex);
 	position = menu.addSeparator(menuIndex,position + 1, submenuIndex);
 	position = menu.addRoleItem(menuIndex,"clearRecentDocuments", null, position + 1,submenuIndex);
-}
+}`
 
 The callbackFunction is receiving the following parameters:
 - {string} itemName - the text of the clicked item
