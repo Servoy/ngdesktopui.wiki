@@ -8,8 +8,8 @@ First import the service using one of the release [binaries](https://github.com/
 
 The following code snippet is create a sample menu for NGDesktop: 
 
-`function createTestMenu(event) {
-	var isMac = application.getOSName().toUpperCase().indexOf('MAC')>=0;
+`function createTestMenu(event) {'
+`	var isMac = application.getOSName().toUpperCase().indexOf('MAC')>=0;`
 	var menu = plugins.ngdesktopui;
 	menu.removeAllMenus();
 	var ngdesktopIndex = menu.addMenu("Servoy NGDesktop"); //on MacOS this name is hidden
