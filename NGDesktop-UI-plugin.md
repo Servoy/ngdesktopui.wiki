@@ -8,25 +8,59 @@ First import the service using one of the release [binaries](https://github.com/
 
 The following code snippet is create a sample menu for NGDesktop: 
 
-`plugins.ngdesktopui.removeAllMenus();`
-`plugins.ngdesktopui.addMenu("Menu_0");`
-`plugins.ngdesktopui.addMenu("Menu_1");`
-`plugins.ngdesktopui.addMenu("Menu_2");`
+function createTestMenu(event) {
+	var isMac = application.getOSName().toUpperCase().indexOf('MAC')>=0;
+	var menu = plugins.ngdesktopui;
+	menu.removeAllMenus();
+	var ngdesktopIndex = menu.addMenu("Servoy NGDesktop"); //on MacOS this name is hidden
+	menu.addMenuItem(ngdesktopIndex,"About Servoy NGDesktop...",callback);
+	menu.addSeparator(ngdesktopIndex);
+	menu.addRoleItem(ngdesktopIndex,"services");
+	menu.addSeparator(ngdesktopIndex);
+	if (isMac) {
+		menu.addRoleItem(ngdesktopIndex,"hide", "Hide this application");
+		menu.addRoleItem(ngdesktopIndex,"hideOthers");
+		menu.addSeparator(ngdesktopIndex);
+	}
+	menu.addRoleItem(ngdesktopIndex,"quit");
 	
-`plugins.ngdesktopui.addMenuItem("Menu_1", "Menuitem_0", callbackFunction);`
-`plugins.ngdesktopui.addMenuItem("Menu_1", "Menuitem_1", callbackFunction);`	
-`plugins.ngdesktopui.addMenuItem("Menu_1", "Menuitem_2", callbackFunction);`
-`plugins.ngdesktopui.addSeparator("Menu_1");`
-`plugins.ngdesktopui.addMenuItem("Menu_1", "Menuitem_3", callbackFunction);`
-`plugins.ngdesktopui.addCheckBox("Menu_1", "CheckBox_1", true, callbackFunction);`
-`plugins.ngdesktopui.addCheckBox("Menu_1", "CheckBox_2", false, callbackFunction);`
-`plugins.ngdesktopui.addRadioButton("Menu_1", "Radio_1", false, callbackFunction);`
-`plugins.ngdesktopui.addRadioButton("Menu_1", "Radio_2", true, callbackFunction);`
+	//add file menu
+	var fileIndex = menu.addMenu("File");
+	menu.addMenuItem(fileIndex,"New",callback);
+	menu.addMenuItem(fileIndex,"Open...",callback);
+	
+	//insert menuitem example
+	//since this will be a submenu the callback is set to null
+	recentIndex = menu.addMenuItem(fileIndex,"Open recent", null, 1);
+	addRecentFiles(fileIndex, recentIndex);
+	
+	//add edit menu
+	var editIndex = menu.addMenu("Edit");
+	menu.addRoleItem(editIndex,"undo");
+	menu.addRoleItem(editIndex,"redo");
+	menu.addSeparator(editIndex);
+	menu.addRoleItem(editIndex,"cut");
+	menu.addRoleItem(editIndex,"copy");
+	menu.addRoleItem(editIndex,"paste");
+	
+	//add help menu
+	var helpIndex = menu.addMenu("Help");
+	menu.addMenuItem(helpIndex,"Search...",callback);
+	menu.addMenuItem(helpIndex,"Servoy NGDesktop help",callback)
+}
+
+function addRecentFiles(menuIndex, submenuIndex) {
+	var menu = plugins.ngdesktopui;
+	var position = menu.addMenuItem(menuIndex,"Bureau.pdf",callback, 0, submenuIndex);
+	position = menu.addMenuItem(menuIndex,"Advertising.pdf",callback, position + 1, submenuIndex);
+	position = menu.addSeparator(menuIndex,position + 1, submenuIndex);
+	position = menu.addRoleItem(menuIndex,"clearRecentDocuments", null, position + 1,submenuIndex);
+}
 
 The callbackFunction is receiving the following parameters:
-- menuName and menuitemName - string values - used to identify the selected menuitem from the selected menu
-- menuType - string with following possible values: "normal", "checkbox", "radio"
-- checked - boolean which is set to true or false for the checkbox items. This is send only through the checkbox callbacks
+- {string} itemName - the text of the clicked item
+- {string} type - "normal", "checkbox", "radio"
+- {boolean} checked - true or false for checkbox, true for radio buttons and undefined for the other types. 
 
 The following issues has been discovered so far:
  - setMenuBarVisibility has no effect on MacOS. You can't hide a MacOS menu
@@ -34,7 +68,6 @@ The following issues has been discovered so far:
  - on macOS - the first menuName is always the app name: first addMenu(menuName) will not display the "menuName" but the app name. The name behind (which you will work with), still remain "menuName"
  - on MacOS - the checkboxes and radio buttons in menus are not correctly rendered. This seems to be a Chromium issue. Further investigation needed for this
  - When clicking on a radio button - it will be selected, and the previous radio buttons (from the adiacent radio items) will be deselected. However, calling multiple times addRadioButton(menuName, menuitemName, true) will add multiple selected radio buttons (they will unselect automatically when one radio button is selected). It is your responsability to call addRadioButton() with "selected" parameter set to true - only once. The same issue is true also for insertRadioButton 
- - Submenu support isn't yet implemented 
 
 # API Documentation 
 
