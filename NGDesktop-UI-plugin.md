@@ -225,6 +225,7 @@ int | itemIndex | Menuitem index | Required
 
 ### AddRoleItem
 Roles allow menu items to have predefined behaviors. 
+
 **Params**
 Type | Name | Summary | Required
 --- | --- | --- | ---
