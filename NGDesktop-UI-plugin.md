@@ -74,7 +74,7 @@ The callback function is receiving the following parameters:
 **Params**
 Type | Name | Summary 
 --- | --- | --- 
-string | text | Menu name to add
+string | text | clicked item name
 string | type | clicked item type ("normal", "checkbox", "radio")
 boolean | checked | check state (true or false for checkboxes, true for radio buttons and undefined for the other types) 
 
