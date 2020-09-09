@@ -69,14 +69,14 @@ The following issues has been discovered so far:
 # API Documentation 
 
 ### Callback function
-The callback function is receiving the ]following parameters:
+The callback function is receiving the following parameters:
 
 **Params**
 Type | Name | Summary 
 --- | --- | --- 
 string | text | Menu name to add
-string | type | clicked item type ("normal", "checkbox", "radio"
-boolean | checked | check state (true or false for checkboxes, true for radio buttons and undefined for the other types 
+string | type | clicked item type ("normal", "checkbox", "radio")
+boolean | checked | check state (true or false for checkboxes, true for radio buttons and undefined for the other types) 
 
 
 ## Method Summary
