@@ -10,54 +10,54 @@ The following code snippet is create a sample menu for NGDesktop:
 
 `function createTestMenu(event) {`
 
-	`var isMac = application.getOSName().toUpperCase().indexOf('MAC')>=0;`
-	`var menu = plugins.ngdesktopui;`
-	`menu.removeAllMenus();`
-	`var ngdesktopIndex = menu.addMenu("Servoy NGDesktop"); //on MacOS this name is hidden`
-	`menu.addMenuItem(ngdesktopIndex,"About Servoy NGDesktop...",callback);`
-	`menu.addSeparator(ngdesktopIndex);`
-	`menu.addRoleItem(ngdesktopIndex,"services");`
-	`menu.addSeparator(ngdesktopIndex);`
-	`if (isMac) {`
-		`menu.addRoleItem(ngdesktopIndex,"hide", "Hide this application");`
-		`menu.addRoleItem(ngdesktopIndex,"hideOthers");`
-		`menu.addSeparator(ngdesktopIndex);`
-	`}`
-	`menu.addRoleItem(ngdesktopIndex,"quit");`
+	var isMac = application.getOSName().toUpperCase().indexOf('MAC')>=0;
+	var menu = plugins.ngdesktopui;
+	menu.removeAllMenus();
+	var ngdesktopIndex = menu.addMenu("Servoy NGDesktop"); //on MacOS this name is hidden
+	menu.addMenuItem(ngdesktopIndex,"About Servoy NGDesktop...",callback);
+	menu.addSeparator(ngdesktopIndex);
+	menu.addRoleItem(ngdesktopIndex,"services");
+	menu.addSeparator(ngdesktopIndex);
+	if (isMac) {
+		menu.addRoleItem(ngdesktopIndex,"hide", "Hide this application");
+		menu.addRoleItem(ngdesktopIndex,"hideOthers");
+		menu.addSeparator(ngdesktopIndex);
+	}
+	menu.addRoleItem(ngdesktopIndex,"quit");
 	
-	`//add file menu`
-	`var fileIndex = menu.addMenu("File");`
-	`menu.addMenuItem(fileIndex,"New",callback);`
-	`menu.addMenuItem(fileIndex,"Open...",callback);`
+	//add file menu
+	var fileIndex = menu.addMenu("File");
+	menu.addMenuItem(fileIndex,"New",callback);
+	menu.addMenuItem(fileIndex,"Open...",callback);
 	
-	`//insert menuitem example`
-	`//since this will be a submenu the callback is set to null`
-	`recentIndex = menu.addMenuItem(fileIndex,"Open recent", null, 1);`
-	`addRecentFiles(fileIndex, recentIndex);`
+	//insert menuitem example
+	//since this will be a submenu the callback is set to null
+	recentIndex = menu.addMenuItem(fileIndex,"Open recent", null, 1);
+	addRecentFiles(fileIndex, recentIndex);
 	
-	`//add edit menu`
-	`var editIndex = menu.addMenu("Edit");`
-	`menu.addRoleItem(editIndex,"undo");`
-	`menu.addRoleItem(editIndex,"redo");`
-	`menu.addSeparator(editIndex);`
-	`menu.addRoleItem(editIndex,"cut");`
-	`menu.addRoleItem(editIndex,"copy");`
-	`menu.addRoleItem(editIndex,"paste");`
+	//add edit menu
+	var editIndex = menu.addMenu("Edit");
+	menu.addRoleItem(editIndex,"undo");
+	menu.addRoleItem(editIndex,"redo");
+	menu.addSeparator(editIndex);
+	menu.addRoleItem(editIndex,"cut");
+	menu.addRoleItem(editIndex,"copy");
+	menu.addRoleItem(editIndex,"paste");
 	
-	`//add help menu`
-	`var helpIndex = menu.addMenu("Help");`
-	`menu.addMenuItem(helpIndex,"Search...",callback);`
-	`menu.addMenuItem(helpIndex,"Servoy NGDesktop help",callback)`
-`}`
+	//add help menu
+	var helpIndex = menu.addMenu("Help");
+	menu.addMenuItem(helpIndex,"Search...",callback);
+	menu.addMenuItem(helpIndex,"Servoy NGDesktop help",callback)
+}
 
-`function addRecentFiles(menuIndex, submenuIndex) {`
+function addRecentFiles(menuIndex, submenuIndex) {
 
-	`var menu = plugins.ngdesktopui;`
-	`var position = menu.addMenuItem(menuIndex,"Bureau.pdf",callback, 0, submenuIndex);`
-	`position = menu.addMenuItem(menuIndex,"Advertising.pdf",callback, position + 1, submenuIndex);`
-	`position = menu.addSeparator(menuIndex,position + 1, submenuIndex);`
-	`position = menu.addRoleItem(menuIndex,"clearRecentDocuments", null, position + 1,submenuIndex);`
-`}`
+	var menu = plugins.ngdesktopui;
+	var position = menu.addMenuItem(menuIndex,"Bureau.pdf",callback, 0, submenuIndex);
+	position = menu.addMenuItem(menuIndex,"Advertising.pdf",callback, position + 1, submenuIndex);
+	position = menu.addSeparator(menuIndex,position + 1, submenuIndex);
+	position = menu.addRoleItem(menuIndex,"clearRecentDocuments", null, position + 1,submenuIndex);
+}
 
 The following issues has been discovered so far:
  - setMenuBarVisibility has no effect on MacOS. You can't hide a MacOS menu
@@ -236,7 +236,7 @@ int | itemIndex | Submenu index | Optional
 
 
 
-It is best to specify role for any menu item that matches a standard role, rather than trying to manually implement the behavior in callback function. The built-in role behavior will give the best native experience.
+It is best to specify role for any menu item that matches a standard role, rather than trying to manually implement the behavior using a callback function. The built-in role behavior will give the best native experience.
 
 The role property can have following values:
 
