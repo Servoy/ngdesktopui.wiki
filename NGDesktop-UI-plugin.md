@@ -97,6 +97,10 @@ Type | Name | Summary | Required
 --- | --- | --- | ---
 index | int | Menu index (zero based) | Required
 
+### addDevToolsMenu
+Add Developer Tools menu to the menu bar.
+Use it just for debugging. Remove any call to this function once you're done.  
+
 ### getMenuIndexByText
 Return the index order of the menu (zero based index) 
 
@@ -223,7 +227,7 @@ Type | Name | Summary | Required
 int | index | Menu index | Required
 int | itemIndex | Menuitem index | Required
 
-### AddRoleItem
+### addRoleItem
 Roles allow menu items to have predefined behaviors. 
 
 **Params**
@@ -286,6 +290,43 @@ The following additional roles are available on macOS:
 * recentDocuments - The submenu is an "Open Recent" menu.
 * clearRecentDocuments - Map to the clearRecentDocuments action.
 
+### createBrowserView
+Creates a BrowserView (looks like an iframe) and adds this to the current window at the given coordinates with the given width and height.
+It returns and id that can be used to close/clean up this view later on, or to target that view to inject some javascript.
+
+**Params**
+Type | Name | Summary | Required
+--- | --- | --- | ---
+int | x | The X coordinate to position this view | Required
+int | y | The Y coordinate to position this view | Required
+int | width | The width of this view | Required
+int | height | The height of this view | Required
+string | url | The url to load into this view | Required
 
 			
+### closeBrowserView
+Closes a and destroys a previously created BrowserView by the given id.
 
+**Params**
+Type | Name | Summary | Required
+--- | --- | --- | ---
+int | id | The id of the view to close | Required
+
+### injectJSIntoBrowserView
+Injects the given javascript into the content of the BrowserView of the given id.
+The javascript can be a function declaration that is then called later on.
+The last statement return value is given back to the callback as a first argument.
+If something goes wrong then the callback is called where the first argument is null and a second argument has the message of the exception.
+
+**Params**
+Type | Name | Summary | Required
+--- | --- | --- | ---
+int | id | The id of the view to execute javascript in | Required
+string | js | The piece of javascript that is injected into this view | Required
+function | callback | the callback function that is used to get the results or exception if the call fails | Required
+
+### Example Usage
+// open google.com<br/>
+var id = plugins.ngdesktopui.createBrowserView(100,200,700,500,"https://www.google.com/");<br/>
+// get the value of the search field and return this.<br/>
+plugins.ngdesktopui.injectJSIntoBrowserView(id, "function test() { return document.getElementsByName('q')[0].value};test();", callback);
