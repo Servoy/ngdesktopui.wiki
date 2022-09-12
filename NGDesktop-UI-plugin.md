@@ -375,7 +375,7 @@ Type | Name | Summary | Required
 string | title | tray menu title displayed next to the tray icon | Optional
 string | tooltip | just a tooptip | Optional
 byte[] | icon | icon to be displayed in the tray | Optional 
-byte[] | pressedIcon | icon to be displayed when opening the tray | Optional
+byte[] | pressedIcon | icon to be displayed when opening the tray (MacOS only) | Optional
 
 ### TrayMenu api
 This methods are available only through the TrayMenu object - trayMenu.method(params). The autocompletion is not yet available
