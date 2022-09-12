@@ -2,7 +2,7 @@ Welcome to the **ngdesktopui** wiki! This wiki provides comprehensive documentat
 
 
 # Getting Started
-First import the service using one of the release [binaries](https://github.com/Servoy/ngdesktopui/releases) or via Servoy's Web Package Manager.
+First import the service one of the release [binaries](https://github.com/Servoy/ngdesktopui/releases) or via Servoy's Web Package Manager.
 
 # Example Usage
 
@@ -50,7 +50,7 @@ The following code snippet is create a sample menu for NGDesktop:
 	menu.addMenuItem(helpIndex,"Servoy NGDesktop help",callback)
 }
 
-function addRecentFiles(menuIndex, submenuIndex) {
+`function addRecentFiles(menuIndex, submenuIndex) {`
 
 	var menu = plugins.ngdesktopui;
 	var position = menu.addMenuItem(menuIndex,"Bureau.pdf",callback, 0, submenuIndex);
@@ -65,6 +65,47 @@ The following issues has been discovered so far:
  - on macOS - the first menuName is always the app name: first addMenu(menuName) will not display the "menuName" but the app name. The name behind (which you will work with), still remain "menuName"
  - on MacOS - the checkboxes and radio buttons in menus are not correctly rendered. This seems to be a Chromium issue. Further investigation needed for this
  - When clicking on a radio button - it will be selected, and the previous radio buttons (from the adiacent radio items) will be deselected. However, calling multiple times addRadioButton(menuName, menuitemName, true) will add multiple selected radio buttons (they will unselect automatically when one radio button is selected). It is your responsability to call addRadioButton() with "selected" parameter set to true - only once. The same issue is true also for insertRadioButton 
+
+The following sample will create a custom tray menu for NG Desktop:
+
+`function createTrayMenu(event) {`
+
+	var trayMenu = plugins.ngdesktopui.createTrayMenu();
+	trayMenu.title = NG Desktop'; //optional
+	trayMenu.tooltip = 'Testing tray menu'; //optional
+	trayMenu.icon = solutionModel.getMedia('tray_close.png').getBytes(); //optional
+   	trayMenu.pressedIcon = solutionModel.getMedia('tray_open.png').getBytes();//optional
+   	
+   	trayMenu.addMenuItem(0, 'Sys info', trayCallback);
+   	trayMenu.addMenuItem(1, 'Maximise', trayCallback);
+   	trayMenu.addMenuItem(2, 'Unmaximise', trayCallback);
+   	trayMenu.addMenuItem(3, 'Home directory', trayCallback);
+   	trayMenu.addSeparator(4);
+   	trayMenu.addRoleItem(5, 'Quit');
+	
+   	trayMenu.done();
+}
+
+`function trayCallback(itemName, itemType, itemStatus) {`
+
+	switch (itemName ) {
+		case 'Sys info':
+			var sysInfo = plugins.ngdesktoputils.getSystemInformation();
+			plugins.dialogs.showInfoDialog('System', 'Platform: ' + sysInfo.osPlatform + '     Version: ' + sysInfo.osRelease);
+			break;
+		case 'Maximise':
+			plugins.ngdesktopui.maximizeWindow();
+			break;
+		case 'Unmaximise':
+			plugins.ngdesktopui.unmaximizeWindow();
+			break;
+		case 'Home directory':
+			plugins.dialogs.showInfoDialog('Home directory',plugins.ngdesktopfile.homeDir());
+			break;
+	}
+}
+
+
 
 # API Documentation 
 
@@ -324,6 +365,75 @@ Type | Name | Summary | Required
 int | id | The id of the view to execute javascript in | Required
 string | js | The piece of javascript that is injected into this view | Required
 function | callback | the callback function that is used to get the results or exception if the call fails | Required
+
+### createTrayMenu
+Return a TrayMenu object type.
+
+### TrayMenu properties
+
+Type | Name | Summary | Required
+string | title | tray menu title displayed next to the tray icon | Optional
+string | tooltip | just a tooptip | Optional
+byte[] | icon | icon to be displayed in the tray | Optional 
+byte[] | pressedIcon | icon to be displayed when opening the tray | Optional
+
+### TrayMenu api
+This methods are available only through the TrayMenu object - trayMenu.method(params). The autocompletion is not yet available
+
+### Callback function
+The callback function is receiving the following parameters:
+
+Type | Name | Summary | Required
+--- | --- | --- | ---
+string | text | clicked item name | Required
+string | type | clicked item type ("normal", "checkbox") | Required
+boolean | checked | check state (true or false for checkboxes, false otherwise) | Required
+
+### addMenuItem
+Add item to the tray menu
+
+Type | Name | Summary | Required
+--- | --- | --- | ---
+int | index | zero based index where to add / insert items in tray menu | Required
+string | text | menu item text | Required
+function | callback | Callback function | Required
+
+### removeMenuItem
+
+Type | Name | Summary | Required
+--- | --- | --- | ---
+int | index | zero based index of the item to be removed | Required
+
+### addCheckBox
+
+Type | Name | Summary | Required
+--- | --- | --- | ---
+int | index | zero based index where to add / insert items in tray menu | Required
+string | text | menu item text | Required
+function | callback | Callback function | Required
+boolean | checked | Initial status of the checkbox | Required
+
+### addSeparator
+
+**Params**
+Type | Name | Summary | Required
+--- | --- | --- | ---
+int | index | zero based index of the position where to add / insert the separator | Required
+
+### addRoleItem
+Add a tray menu item with predefined (system) behavior. For details, check the documentation for the addRoleItem method above (for NG Desktop menu) 
+
+**Params**
+Type | Name | Summary | Required
+--- | --- | --- | ---
+int | index | zero based index of the position where to add / insert role | Required
+string | role | The item role (see above ethod with the same name) | Required
+string | text | Role label | Optional
+
+
+### done
+When all desired changes to the tray menu are finalized, call this method for the changes to takes effect.
+  
 
 ### Example Usage
 // open google.com<br/>
